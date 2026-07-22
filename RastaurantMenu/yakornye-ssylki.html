@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Якорные ссылки — простой пример</title>
+
+    <style>
+        /* Меню прикреплено к верху экрана:
+           position: sticky — "прилипает" при прокрутке */
+        nav {
+            position: sticky;
+            top: 0;
+            background: white;
+            padding: 10px;
+            border-bottom: 2px solid #ccc;
+        }
+
+        /* Оформляем ссылки как кнопочки */
+        nav a {
+            display: inline-block;
+            padding: 8px 16px;
+            margin-right: 6px;
+            border: 1px solid #999;
+            border-radius: 8px;
+            text-decoration: none;
+            color: black;
+            background: #f0f0f0;
+        }
+
+        /* Класс active — подсветка кнопки текущего раздела.
+           Его будет добавлять и убирать скрипт внизу страницы */
+        nav a.active {
+            background: #ffd54f;
+            border-color: #ff9800;
+            font-weight: bold;
+        }
+
+        /* Чтобы заголовок при прыжке по якорю
+           не прятался под прилипшим меню */
+        h2 {
+            scroll-margin-top: 70px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Меню страницы</h1>
+
+    <!-- Якорная ссылка: в href пишем # и id элемента, к которому хотим прыгнуть -->
+    <nav>
+        <a href="#cats">Кошки</a>
+        <a href="#dogs">Собаки</a>
+        <a href="#birds">Птицы</a>
+        <a href="#yacherici">Ящерицы</a>
+    </nav>
+
+    <!-- Много переносов строк, чтобы страницу можно было прокручивать
+         и эффект прыжка был заметен -->
+    <br><br><br><br><br><br><br><br><br><br>
+    <br><br><br><br><br><br><br><br><br><br>
+
+    <!-- У заголовка есть id="cats" — сюда ведёт ссылка #cats -->
+    <h2 id="cats">Кошки</h2>
+    <p>Здесь текст про кошек.</p>
+
+    <br><br><br><br><br><br><br><br><br><br>
+    <br><br><br><br><br><br><br><br><br><br>
+
+    <h2 id="dogs">Собаки</h2>
+    <p>Здесь текст про собак.</p>
+
+    <br><br><br><br><br><br><br><br><br><br>
+    <br><br><br><br><br><br><br><br><br><br>
+
+    <h2 id="birds">Птицы</h2>
+    <p>Здесь текст про птиц.</p>
+
+    <br><br><br><br><br><br><br><br><br><br>
+    <br><br><br><br><br><br><br><br><br><br>
+
+
+    <h2 id="yacherici">ЯЩЕРИЦЫ</h2>
+    <p>Здесь текст про ящериц.</p>
+
+    <br><br><br><br><br><br><br><br><br><br>
+    <br><br><br><br><br><br><br><br><br><br>
+
+    <!-- Ссылка наверх: #top — специальный якорь, ведёт в начало страницы -->
+    <br><br>
+    <a href="#top">Наверх ↑</a>
+
+    <script>
+        // Подсветка кнопки меню при прокрутке (это называется scroll spy).
+        // Идея: при каждой прокрутке смотрим, какой раздел сейчас
+        // ближе всего к верху экрана, и подсвечиваем его кнопку.
+
+        // Все ссылки внутри меню
+        var links = document.querySelectorAll('nav a');
+
+        function highlightMenu() {
+            var currentId = '';
+
+            // Проходим по всем ссылкам меню
+            for (var i = 0; i < links.length; i++) {
+                // Из href достаём id раздела: "#cats" -> "cats"
+                var id = links[i].getAttribute('href').slice(1);
+                var section = document.getElementById(id);
+
+                // getBoundingClientRect().top — расстояние от верха экрана
+                // до заголовка. Если оно меньше 100px, значит мы уже
+                // долистали до этого раздела (или проехали его)
+                if (section.getBoundingClientRect().top < 100) {
+                    currentId = id;
+                }
+            }
+
+            // Убираем подсветку со всех кнопок,
+            // а нужной кнопке добавляем класс active
+            for (var i = 0; i < links.length; i++) {
+                var id = links[i].getAttribute('href').slice(1);
+                if (id === currentId) {
+                    links[i].classList.add('active');
+                } else {
+                    links[i].classList.remove('active');
+                }
+            }
+        }
+
+        // Вызываем функцию при каждой прокрутке страницы
+        window.addEventListener('scroll', highlightMenu);
+
+        // И один раз сразу при загрузке страницы
+        highlightMenu();
+    </script>
+
+</body>
+
+</html>

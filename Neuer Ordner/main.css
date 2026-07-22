@@ -1,0 +1,71 @@
+/* body { */
+    /* background-color: rgb(148, 172, 162);
+} */
+
+header {
+    width: 80%;
+    margin: 0 auto;
+    gap: 20px;
+    display: flex;
+    justify-content: center;
+    border: 1px solid black;
+    border-radius: 10px;
+    border: 0.5px solid gray;
+}
+
+.header-logo {
+    width: 20%;
+    
+}
+
+/* PART2 */
+.header-menu {
+    width: 45%;
+    
+}
+
+.header-menu ul {
+    display: flex;
+
+    justify-content: space-around;
+    gap: 10px;
+
+
+}
+
+li {
+    list-style: none;
+    color: black;
+}
+
+a {
+    text-decoration: none;
+    color: black;
+}
+
+
+/* PART3 */
+.header-button-ct {
+    display: flex;
+    align-items: center;
+    align-items: center;
+    gap: 7px;
+    width: 20%;
+    
+} 
+
+.korb-button {
+    width: 10%;
+}
+
+.contact-button {
+    width: 60%;
+}
+
+.open-menu-button {
+    width: 10%;
+}
+
+
+
+/* ________________HEADER________________ */

@@ -1,0 +1,13 @@
+{
+	"folders": [
+		{
+			"path": "lesson"
+		},
+		{
+			"path": "myProjekt"
+		}
+	],
+	"settings": {
+		"liveServer.settings.multiRootWorkspaceName": "myProjekt"
+	}
+}

@@ -1,0 +1,161 @@
+.main-ct{
+    width: 100%;
+    height: auto;
+    max-width: 480px;
+    margin: 0 auto;
+    border: 0.2px solid black;
+}
+
+header {
+    height: 190px;
+}
+
+.img-header {
+    width: 100%;
+    height: 120px;
+}
+
+.img-header img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* nimmt die Gröse der zugewissenen Containers auf */
+}
+
+.header-name{
+    width: 100%;
+    height: 70px;
+    display: flex;
+    flex-direction: column; 
+    align-items: center;
+    justify-content: center;
+}
+.name-design{
+    width: 50%;
+    height:40%;
+    display: flex;
+    justify-content: center;
+    /* font-size: 17px; */
+    font-family: "Montserrat", sans-serif; 
+}
+
+.menu{
+    margin-top: 5px;
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    padding: 5px;
+    white-space: nowrap;
+  /*   scrollbar-width: none;  ist nicht bei Chrome unterstützt */
+    background-color: rgb(224, 224, 232);
+    position: sticky;
+    top: 0;
+}
+
+.menu div{
+    padding: 10px 20px;
+    border-radius: 20px;
+    border: none;
+    cursor: pointer;
+}
+
+.menu-tafel{
+    width: 90%;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column; 
+    justify-content: center;
+    border: solid 0.5px black;
+    border-radius: 10px;
+    margin-top: 15px;
+}
+
+.menu-tafel div{
+    width: 100%;
+    height: 140px;
+    display: flex;
+    justify-content: center;
+}
+.menu-tafel div img {
+    width: 100%;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.uberschrift-menu{
+    margin-top: 7px;
+    width: 90%;
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+    font-size: 20px;
+}
+
+.menu-liste{
+    width: 90%;
+    margin: auto;
+    border-radius: 10px;
+    display: grid;
+    grid-template-columns: 100%;
+    grid-template-rows: repeat(10,auto);
+    justify-content: center;
+    margin-top: 8px;
+    border: solid 0.5px black;
+}
+
+.menu-liste div{
+    border-radius: 8px;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    align-items: center;
+}
+
+.design-border{
+    border-bottom: 0.2px solid black;
+}
+
+.disch-nm-des{
+    font-weight: bold;
+    color: black;
+    font-size: 16px;
+}
+
+.dish-describ-design{
+    color:gray;
+    font-size: 12px;
+}
+
+.number-position{
+    width: 15%;
+    display: flex;
+    justify-content: start;
+}
+
+/* Karten mit 2 Preisen und Groesen */
+
+.main-ct-double{
+    margin-top: 10px;
+    display: flex;
+    width: 90%;
+    margin: 10px auto;
+    gap: 14px;
+}
+
+.uberschrift-menu-double{
+    font-size: 23px;
+    width: 70%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.double-groeße-ctn{
+    width: 25%;
+    display: flex;
+    gap: 8px;
+}
+
+             /* END  */
+
+             /* Design mit JavaScript */
+
+
